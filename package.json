@@ -1,0 +1,12 @@
+{
+  "name": "convo-sphere",
+  "version": "2.0.0",
+  "description": "ConvoSphere — Real-Time Messaging Android App (Java + Firebase) & Full-Stack SSE Chat Web Workspace",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/convosphere.test.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConvoSphere — Real-Time Messaging Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/convosphere.css" />
+</head>
+<body>
+
+  <!-- Auth Overlay -->
+  <section id="auth-screen" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-logo">💬</div>
+      <h1>ConvoSphere</h1>
+      <p class="auth-sub">Real-time channels, direct messages, AI copilot &amp; typing sync.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        <button type="button" class="auth-tab" data-auth-tab="reset">Reset Password</button>
+      </div>
+
+      <div id="auth-alert"></div>
+
+      <form id="auth-form">
+        <div id="register-fields" style="display:none;">
+          <label class="field-label" for="auth-name">Full Name</label>
+          <input id="auth-name" type="text" class="input-field" placeholder="e.g. Aditya Kumar" />
+        </div>
+
+        <label class="field-label" for="auth-email">Email</label>
+        <input id="auth-email" type="email" class="input-field" placeholder="aditya@convosphere.app" required />
+
+        <div id="password-field-wrap">
+          <label class="field-label" for="auth-password">Password</label>
+          <input id="auth-password" type="password" class="input-field" placeholder="Minimum 6 characters" />
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="btn-primary full-width">Sign In</button>
+      </form>
+
+      <div class="divider"><span>or jump straight in</span></div>
+      <button id="demo-login-btn" type="button" class="btn-secondary full-width">
+        ⚡ 1-Click Demo Workspace (Aditya Kumar)
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <div id="app-shell" class="app-shell" style="display:none;">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-badge">💬</span>
+          <div>
+            <strong>ConvoSphere</strong>
+            <div id="connection-pill" class="conn-pill">● Live Sync</div>
+          </div>
+        </div>
+        <button id="theme-toggle" type="button" class="icon-btn" title="Toggle Dark/Light Theme">🌙</button>
+      </div>
+
+      <div class="sidebar-search">
+        <input id="contact-search" type="search" placeholder="Search channels or contacts…" />
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="section-label-row">
+          <span>Channels</span>
+          <button id="new-room-btn" type="button" class="mini-btn" title="Create Channel">+</button>
+        </div>
+        <ul id="room-list" class="conv-list"></ul>
+
+        <div class="section-label-row" style="margin-top:16px;">
+          <span>Direct Messages</span>
+        </div>
+        <ul id="contact-list" class="conv-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="me-info" id="open-settings-btn" role="button" tabindex="0">
+          <div id="me-avatar" class="avatar-circle">A</div>
+          <div class="me-meta">
+            <strong id="me-name">Aditya</strong>
+            <span id="me-status">Online</span>
+          </div>
+        </div>
+        <button id="logout-btn" type="button" class="icon-btn" title="Sign Out">⏻</button>
+      </div>
+    </aside>
+
+    <!-- Chat Main Canvas -->
+    <main class="chat-pane">
+      <header class="chat-header">
+        <div class="chat-title-wrap">
+          <button id="mobile-sidebar-btn" type="button" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+          <div id="active-avatar" class="avatar-circle">#</div>
+          <div>
+            <h2 id="active-title">#general</h2>
+            <p id="active-subtitle" class="chat-sub">Team announcements &amp; updates</p>
+          </div>
+        </div>
+
+        <div class="chat-actions">
+          <input id="msg-search" type="search" class="msg-search-input" placeholder="Find in chat…" />
+          <button id="export-chat-btn" type="button" class="icon-btn" title="Export Conversation (.txt)">⬇</button>
+        </div>
+      </header>
+
+      <div id="messages-feed" class="messages-feed"></div>
+
+      <div id="typing-bar" class="typing-bar" style="display:none;"></div>
+
+      <div id="reply-banner" class="reply-banner" style="display:none;">
+        <div>
+          <strong id="reply-author"></strong>: <span id="reply-snippet"></span>
+        </div>
+        <button id="cancel-reply-btn" type="button" class="mini-btn">✕</button>
+      </div>
+
+      <form id="composer-form" class="composer">
+        <div class="emoji-wrapper">
+          <button id="emoji-toggle-btn" type="button" class="icon-btn" title="Insert Emoji">😊</button>
+          <div id="emoji-popover" class="emoji-popover" style="display:none;">
+            <button type="button" data-emoji="👍">👍</button>
+            <button type="button" data-emoji="❤️">❤️</button>
+            <button type="button" data-emoji="🔥">🔥</button>
+            <button type="button" data-emoji="🚀">🚀</button>
+            <button type="button" data-emoji="🎉">🎉</button>
+            <button type="button" data-emoji="😂">😂</button>
+            <button type="button" data-emoji="💡">💡</button>
+            <button type="button" data-emoji="✅">✅</button>
+          </div>
+        </div>
+        <input
+          id="message-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Message #general — mention @ai for ConvoBot AI…"
+        />
+        <button type="submit" class="btn-primary send-btn">Send ➤</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Profile &amp; Preferences</h3>
+        <button id="close-settings-btn" type="button" class="icon-btn">✕</button>
+      </div>
+      <form id="settings-form">
+        <label class="field-label" for="set-name">Display Name</label>
+        <input id="set-name" type="text" class="input-field" required />
+
+        <label class="field-label" for="set-status">Status Message</label>
+        <input id="set-status" type="text" class="input-field" />
+
+        <label class="field-label" for="set-color">Avatar Accent Color</label>
+        <input id="set-color" type="color" class="color-picker" />
+
+        <button type="submit" class="btn-primary full-width" style="margin-top:16px;">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- New Room Modal -->
+  <div id="room-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Create New Channel</h3>
+        <button id="close-room-btn" type="button" class="icon-btn">✕</button>
+      </div>
+      <form id="room-form">
+        <label class="field-label" for="room-name-input">Channel Name</label>
+        <input id="room-name-input" type="text" class="input-field" placeholder="e.g. product-launch" required />
+
+        <label class="field-label" for="room-topic-input">Topic</label>
+        <input id="room-topic-input" type="text" class="input-field" placeholder="Optional description" />
+
+        <button type="submit" class="btn-primary full-width" style="margin-top:16px;">Create Channel</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

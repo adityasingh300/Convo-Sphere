@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ConvoSphere</string>
+    <string name="search_contacts_hint">Search contacts or status…</string>
+    <string name="typing_label">typing…</string>
+</resources>

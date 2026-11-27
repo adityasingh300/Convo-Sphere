@@ -1,0 +1,19 @@
+# Build & Runtime
+data/convosphere.json
+.gradle/
+**/build/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Firebase secrets
+app/google-services.json
+google-services.json
+
+# Env & Node
+.env
+.env.*
+!.env.example
+node_modules/
